@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Hammer, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import AIArchitectureViz from "@/components/ui/AIArchitectureViz";
 import { upcomingProject } from "@/lib/data";
 
 export default function CurrentlyBuilding() {
@@ -23,6 +24,9 @@ export default function CurrentlyBuilding() {
             className="glass border-gradient relative overflow-hidden rounded-3xl p-8 sm:p-10"
           >
             <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-gradient-to-br from-violet/25 to-cyan/25 blur-[100px]" />
+            <div className="pointer-events-none absolute inset-0 opacity-[0.4] mix-blend-screen">
+              <div className="absolute inset-0 animate-aurora bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.12),transparent_50%)]" />
+            </div>
 
             <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
@@ -47,20 +51,32 @@ export default function CurrentlyBuilding() {
                 </p>
               </div>
 
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet to-cyan shadow-glow lg:h-20 lg:w-20">
-                <Hammer className="h-8 w-8 text-white lg:h-9 lg:w-9" />
+              {/* Right column: animated AI architecture visualization */}
+              <div className="relative hidden h-[320px] w-[220px] shrink-0 items-center justify-center lg:flex">
+                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet/20 to-cyan/20 blur-3xl" />
+                <motion.div
+                  className="relative h-full w-full"
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <AIArchitectureViz />
+                </motion.div>
               </div>
             </div>
 
             <div className="relative mt-8 flex flex-wrap gap-3">
-              {upcomingProject.features.map((feature) => (
-                <span
+              {upcomingProject.features.map((feature, i) => (
+                <motion.span
                   key={feature}
-                  className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/75"
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: i * 0.06 }}
+                  className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/75 transition-colors hover:border-cyan/40 hover:bg-cyan/5"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-violet" />
                   {feature}
-                </span>
+                </motion.span>
               ))}
             </div>
           </motion.div>

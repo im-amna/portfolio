@@ -181,3 +181,29 @@ body {
 .animate-aurora{
   animation:aurora 18s ease-in-out infinite;
 }
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; filter: blur(0px); }
+  50% { opacity: 1; filter: blur(1px); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+.shadow-glow-cyan {
+  box-shadow: 0 0 20px rgba(52, 211, 153, 0.35), 0 0 40px rgba(52, 211, 153, 0.15);
+}
+
+/* mesh gradient background, usable behind any section */
+.mesh-gradient {
+  background:
+    radial-gradient(at 20% 20%, rgba(59,130,246,0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(52,211,153,0.12) 0px, transparent 50%),
+    radial-gradient(at 40% 80%, rgba(139,92,246,0.12) 0px, transparent 50%);
+}
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+}

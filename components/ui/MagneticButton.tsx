@@ -1,46 +1,39 @@
 "use client";
 
-import { useRef, useState, ReactNode, MouseEvent } from "react";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
 
-type Props = {
-  children: ReactNode;
+export default function MagneticButton({
+  children,
+  className = "",
+  strength = 0.35,
+}: {
+  children: React.ReactNode;
   className?: string;
-};
-
-/**
- * Wraps any interactive element (a, button) and applies a subtle
- * magnetic-pull hover effect. The child itself remains the real
- * interactive element, so semantics (submit, href, onClick) stay intact.
- */
-export default function MagneticButton({ children, className = "" }: Props) {
+  strength?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
-  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
+  const handleMove = (e: React.MouseEvent) => {
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
-    setPos({ x: x * 0.3, y: y * 0.3 });
-  }
-
-  function handleMouseLeave() {
-    setPos({ x: 0, y: 0 });
-  }
+    setPos({ x: x * strength, y: y * strength });
+  };
 
   return (
-    <div
+    <motion.div
       ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform: `translate(${pos.x}px, ${pos.y}px)`,
-        transition: "transform 0.15s ease-out",
-      }}
-      className={`inline-block ${className}`}
+      onMouseMove={handleMove}
+      onMouseLeave={() => setPos({ x: 0, y: 0 })}
+      animate={{ x: pos.x, y: pos.y }}
+      transition={{ type: "spring", stiffness: 150, damping: 12, mass: 0.3 }}
+      className={className}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

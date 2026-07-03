@@ -2,16 +2,21 @@
 
 import { useRef, useState, MouseEvent } from "react";
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { ArrowRight, Atom, Boxes, Database, FileCode2, Server } from "lucide-react";
 import AuroraBackground from "@/components/ui/AuroraBackground";
 import MagneticButton from "@/components/ui/MagneticButton";
 import TypingText from "@/components/ui/TypingText";
 import HeroBottomCards from "@/components/HeroBottomCards";
+import DeveloperOrbit from "@/components/ui/DeveloperOrbit";
+import dynamic from "next/dynamic";
 
-const Scene3D = dynamic(() => import("@/components/ui/Scene3D"), { ssr: false });
-
+const ParticleField = dynamic(
+  () => import("@/components/ui/ParticleField"),
+  {
+    ssr: false,
+  }
+);
 const roles = [
   "AI Full Stack Developer",
   "Next.js Developer",
@@ -113,7 +118,7 @@ export default function Hero() {
     <section id="home" className="relative overflow-hidden pt-40 sm:pt-36 lg:pt-44">
       <AuroraBackground />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-16 px-6 pb-16 sm:px-10 lg:grid-cols-[45%_55%] lg:gap-8 lg:px-20">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-16 px-6 pb-16 sm:px-10 lg:grid-cols-[45%_55%] lg:gap-10 lg:px-20">
         {/* LEFT — 45% */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -147,24 +152,26 @@ export default function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <MagneticButton className="rounded-full bg-gradient-to-r from-violet to-cyan shadow-glow">
-              <a
-                href="#projects"
-                className="flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
-              >
-                View My Work <ArrowRight className="h-4 w-4" />
-              </a>
-            </MagneticButton>
+  <MagneticButton className="rounded-full bg-gradient-to-r from-violet to-cyan shadow-glow">
+    <a
+      href="#projects"
+      className="flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+    >
+      View My Work
+      <ArrowRight className="h-4 w-4" />
+    </a>
+  </MagneticButton>
 
-            <MagneticButton className="rounded-full border border-white/15 transition-colors hover:border-cyan/60">
-              <a
-                href="#contact"
-                className="flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white"
-              >
-                Contact Me <ArrowRight className="h-4 w-4 -rotate-45" />
-              </a>
-            </MagneticButton>
-          </div>
+  <MagneticButton className="rounded-full border border-white/15 transition-colors hover:border-cyan/60">
+    <a
+      href="#contact"
+      className="flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white"
+    >
+      Contact Me
+      <ArrowRight className="h-4 w-4 -rotate-45" />
+    </a>
+  </MagneticButton>
+</div>
 
           <div className="mt-12">
             <p className="eyebrow mb-4">Tech Stack</p>
@@ -187,7 +194,7 @@ export default function Hero() {
           ref={imgRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="relative mx-auto h-[440px] w-full max-w-lg sm:h-[560px] lg:h-[720px] lg:max-w-none"
+          className="relative mx-auto h-[460px] w-full max-w-lg sm:h-[580px] lg:h-[740px] lg:max-w-none"
           style={{ perspective: "1200px" }}
         >
           <motion.div
@@ -198,20 +205,31 @@ export default function Hero() {
             }}
             className="relative h-full w-full"
           >
-            {/* abstract 3D scene — sits furthest back */}
-            <div aria-hidden className="absolute inset-0 z-0 opacity-90">
-              <Scene3D />
+            {/* subtle premium developer visualization — replaces heavy 3D object */}
+            <div aria-hidden className="absolute inset-0 z-0">
+              <DeveloperOrbit />
             </div>
+
+            {/* floating blurred particles */}
+            <ParticleField count={12} className="z-0" />
 
             {/* aurora rings behind the image */}
             <div aria-hidden className="absolute inset-0 flex items-center justify-center">
               <div className="h-[85%] w-[85%] rounded-full border border-violet/20 animate-aurora-shift" />
               <div className="absolute h-[65%] w-[65%] rounded-full border border-cyan/20 animate-aurora-shift [animation-delay:2s]" />
-              <div className="absolute h-[105%] w-[105%] rounded-full bg-gradient-to-tr from-violet/25 via-cyan/15 to-transparent blur-3xl" />
             </div>
 
-            {/* code window — sits above the laptop, upper-left of the photo */}
-            <div className="glass border-gradient absolute left-0 top-4 z-20 w-64 rounded-xl p-4 font-mono text-[11px] leading-5 shadow-2xl sm:w-72 lg:top-10 animate-float-slow">
+            {/* stronger ambient glow directly behind the image */}
+            <div
+              aria-hidden
+              className="absolute bottom-0 right-0 z-[5] h-[80%] w-[75%] rounded-full bg-gradient-to-tr from-violet/35 via-cyan/20 to-transparent blur-[70px]"
+            />
+
+            {/* code window — glassmorphism upgraded, more breathing room from the image */}
+            <motion.div
+              style={{ transformStyle: "preserve-3d", transform: "translateZ(40px)" }}
+              className="glass-premium border-gradient absolute left-0 top-2 z-20 w-64 rounded-xl p-4 font-mono text-[11px] leading-5 shadow-2xl sm:w-72 lg:top-8 animate-float-slow"
+            >
               <div className="mb-3 flex gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
                 <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
@@ -223,10 +241,14 @@ export default function Hero() {
                   <span>{line.code}</span>
                 </div>
               ))}
-            </div>
+            </motion.div>
 
-            {/* profile image — large, anchored bottom-right */}
-            <div className="absolute bottom-0 right-0 z-10 h-[92%] w-[80%] sm:h-[94%] lg:h-full lg:w-[85%]">
+            {/* profile image — anchored bottom-right, more clearance from code window, blended into background */}
+            <div className="absolute bottom-0 right-0 z-10 h-[86%] w-[76%] sm:h-[88%] lg:h-[92%] lg:w-[80%]">
+              <div
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-base via-base/40 to-transparent opacity-70"
+              />
               <Image
                 src="/images/profile.png"
                 alt="Amna Naveed, Full Stack Developer"
@@ -237,16 +259,25 @@ export default function Hero() {
               />
             </div>
 
-            {/* floating tech badges positioned per reference */}
-            <div className="glass absolute right-2 top-2 z-20 flex h-14 w-14 animate-float items-center justify-center rounded-2xl shadow-glow [animation-delay:0.5s] lg:right-6 lg:top-6">
+            {/* floating tech badges — staggered delays, slight cursor parallax via tilt inheritance */}
+            <motion.div
+              style={{ transform: "translateZ(60px)" }}
+              className="glass absolute right-2 top-2 z-20 flex h-14 w-14 animate-float items-center justify-center rounded-2xl shadow-glow [animation-delay:0.5s] lg:right-6 lg:top-6"
+            >
               <Atom className="h-6 w-6 text-cyan" strokeWidth={2} />
-            </div>
-            <div className="glass absolute left-0 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 animate-float items-center justify-center rounded-xl text-sm font-bold text-blue-400 shadow-glow [animation-delay:1.2s] lg:left-4">
+            </motion.div>
+            <motion.div
+              style={{ transform: "translateZ(30px)" }}
+              className="glass absolute left-0 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 animate-float items-center justify-center rounded-xl text-sm font-bold text-blue-400 shadow-glow [animation-delay:1.4s] lg:left-4"
+            >
               TS
-            </div>
-            <div className="glass absolute bottom-20 right-0 z-20 flex h-12 w-12 animate-float items-center justify-center rounded-xl text-sm font-bold text-emerald-400 shadow-glow [animation-delay:2s] lg:bottom-28 lg:right-2">
+            </motion.div>
+            <motion.div
+              style={{ transform: "translateZ(50px)" }}
+              className="glass absolute bottom-24 right-0 z-20 flex h-12 w-12 animate-float items-center justify-center rounded-xl text-sm font-bold text-emerald-400 shadow-glow [animation-delay:2.3s] lg:bottom-32 lg:right-2"
+            >
               JS
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

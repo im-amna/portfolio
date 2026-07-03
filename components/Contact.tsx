@@ -8,24 +8,9 @@ import MagneticButton from "@/components/ui/MagneticButton";
 import { profile, openTo } from "@/lib/data";
 
 const contactLinks = [
-  {
-    label: "Email",
-    value: profile.email,
-    href: `mailto:${profile.email}`,
-    icon: Mail,
-  },
-  {
-    label: "GitHub",
-    value: "github.com/im-amna",
-    href: profile.github,
-    icon: Github,
-  },
-  {
-    label: "LinkedIn",
-    value: "linkedin.com/in/amnahashmi",
-    href: profile.linkedin,
-    icon: Linkedin,
-  },
+  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
+  { label: "GitHub", value: "github.com/im-amna", href: profile.github, icon: Github },
+  { label: "LinkedIn", value: "linkedin.com/in/amnahashmi", href: profile.linkedin, icon: Linkedin },
 ];
 
 const floatingSparkles = [
@@ -49,15 +34,25 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section-padding relative overflow-hidden">
-      {/* decorative background glow */}
-      <div
+      {/* animated mesh gradient background */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 mesh-gradient" />
+
+      {/* moving blur blobs */}
+      <motion.div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[36rem] -translate-x-1/2 rounded-full bg-violet/10 blur-[120px]"
+        animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
-      <div
+      <motion.div
         aria-hidden
         className="pointer-events-none absolute bottom-0 right-0 h-72 w-72 rounded-full bg-cyan/10 blur-[100px]"
+        animate={{ x: [0, -25, 0], y: [0, -15, 0] }}
+        transition={{ duration: 13, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
       />
+
+      {/* subtle noise texture */}
+      <div aria-hidden className="noise pointer-events-none absolute inset-0" />
 
       {/* floating sparkles */}
       {floatingSparkles.map((s, i) => (
@@ -103,28 +98,29 @@ export default function Contact() {
               <div className="flex flex-col gap-4">
                 <p className="eyebrow">Get in touch</p>
                 {contactLinks.map((link, i) => (
-                  <motion.a
-                    key={link.label}
-                    href={link.href}
-                    target={link.label !== "Email" ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: i * 0.1 }}
-                    whileHover={{ x: 4, scale: 1.02 }}
-                    className="group flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-3 transition-colors hover:border-cyan/30 hover:bg-white/[0.05]"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet/20 to-cyan/20">
-                      <link.icon className="h-5 w-5 text-cyan" />
-                    </span>
-                    <span className="flex min-w-0 flex-col">
-                      <span className="text-xs text-white/40">{link.label}</span>
-                      <span className="truncate text-sm text-white/80 transition-colors group-hover:text-white">
-                        {link.value}
+                  <MagneticButton key={link.label} strength={0.2}>
+                    <motion.a
+                      href={link.href}
+                      target={link.label !== "Email" ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: i * 0.1 }}
+                      whileHover={{ scale: 1.02 }}
+                      className="group flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-3 transition-colors hover:border-cyan/30 hover:bg-white/[0.05]"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet/20 to-cyan/20 transition-shadow group-hover:shadow-glow-cyan">
+                        <link.icon className="h-5 w-5 text-cyan" />
                       </span>
-                    </span>
-                  </motion.a>
+                      <span className="flex min-w-0 flex-col">
+                        <span className="text-xs text-white/40">{link.label}</span>
+                        <span className="truncate text-sm text-white/80 transition-colors group-hover:text-white">
+                          {link.value}
+                        </span>
+                      </span>
+                    </motion.a>
+                  </MagneticButton>
                 ))}
               </div>
 
